@@ -69,9 +69,7 @@ A Zotero plugin that adds a filter toolbar at the bottom of the reader's annotat
 
 ## 截图
 
-![筛选工具栏](screenshots/toolbar.png)
-
-> 更多截图（如选中某类型后的效果、深色模式效果）可继续放入 `screenshots/` 目录，并用 `![说明](screenshots/xxx.png)` 引用。
+![筛选工具栏](toolbar.png)
 
 ---
 
