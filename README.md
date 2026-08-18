@@ -1,4 +1,4 @@
-# 批注筛选 Annotation Filter
+# Zotero Annotation Filter
 
 <p align="center">
   <img src="https://img.shields.io/badge/Zotero-7.0%2B-blue" alt="Zotero version">
