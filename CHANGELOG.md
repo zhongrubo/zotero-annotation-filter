@@ -1,0 +1,25 @@
+# 更新日志 Changelog
+
+本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 规范，并使用 [语义化版本](https://semver.org/lang/zh-CN/) 进行版本号管理。
+
+## [0.1] - 初始版本
+
+### 新增 Added
+
+- 在 Zotero 阅读器左侧侧栏「注释」列表底部添加筛选工具栏，标题为「按类型筛选批注」。
+- 按批注类型筛选（多选）：高亮、下划线、笔记、文本（新增文字）、选区（图片）、手写标记。
+- 多选组合：可同时选中多个类型，只显示匹配所选类型的批注。
+- 未匹配批注仅隐藏（不删除），支持一键「重置」恢复。
+- UI 复用 Zotero 阅读器侧栏原生 CSS 变量，自动适配浅色 / 深色主题。
+- 类型按钮带等大线框，排列为 2×3 网格。
+
+### 变更 Changed
+
+- 移除颜色筛选功能（Zotero 阅读器已原生支持按颜色筛选，避免功能重复）。
+
+### 兼容性 Compatibility
+
+- Zotero 7.0 及以上（`strict_min_version: 7.0`，`strict_max_version: 10.9.9`），已在 Zotero 9.0.x 实测通过。
+- 支持 Windows / macOS / Linux。
+
+[0.1]: https://github.com/zhongrubo/zotero-annotation-filter/releases/tag/v0.1
