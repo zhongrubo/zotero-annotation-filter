@@ -147,38 +147,6 @@ zip -X -r zotero-annotation-filter-0.1.xpi manifest.json bootstrap.js
 
 ---
 
-## 发布新版本
-
-1. 按需修改 `manifest.json` 的 `version` 与 `bootstrap.js`；
-2. 打包新的 `.xpi`：
-
-   ```bash
-   zip -X -r zotero-annotation-filter-<version>.xpi manifest.json bootstrap.js
-   ```
-
-3. 在 GitHub 创建 Release（tag 用 `v<version>`），并把 `.xpi` 作为附件上传；
-4. 在 `update.json` 的 `updates` 数组中新增一条，填写 `version` 与对应的 Release 下载地址 `update_link`。
-
-`update.json` 示例：
-
-```json
-{
-  "addons": {
-    "annotation-filter@zhongrubo.github.io": {
-      "updates": [
-        {
-          "version": "0.1",
-          "update_link": "https://github.com/zhongrubo/zotero-annotation-filter/releases/download/v0.1/zotero-annotation-filter-0.1.xpi"
-        }
-      ]
-    }
-  }
-}
-```
-
-> 注意：`update.json` 中的插件 ID 必须与 `manifest.json` 的 `applications.zotero.id` 完全一致。
-
----
 
 ## 收录到 Zotero 插件市场
 
