@@ -1,8 +1,8 @@
-# Zotero Annotation Filter
+# 批注筛选 Annotation Filter
 
 <p align="center">
   <img src="https://img.shields.io/badge/Zotero-7.0%2B-blue" alt="Zotero version">
-  <img src="https://img.shields.io/badge/version-0.1-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.2-blue" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="platform">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-orange" alt="license">
 </p>
@@ -56,7 +56,7 @@ A Zotero plugin that adds a filter toolbar at the bottom of the reader's annotat
   | 🗒️ | 笔记 | Note | 用户笔记注释 |
   | ➕ | 文本 / 新增文字 | Inserted Text | 在原文中插入的文字 |
   | ⬚ | 选区 / 图片 | Area Selection | 框选区域截图 |
-  | ✍️ | 手写标记 | Ink / Handwriting | 手写 / 笔迹批注 |
+  | ✍️ | 手写标记 | Draw / Handwriting | 手写 / 笔迹批注 |
 
 - ✅ **多选组合**：可同时选中多个类型，只显示**匹配所选类型**的批注。
 - ✅ **隐藏而非删除**：未匹配的批注仅被隐藏（`display: none`），不会修改或删除任何数据；点击「重置」即可完整恢复。
@@ -71,13 +71,15 @@ A Zotero plugin that adds a filter toolbar at the bottom of the reader's annotat
 
 ![筛选工具栏](toolbar.png)
 
+> 更多截图（如选中某类型后的效果、深色模式效果）可继续放入 `screenshots/` 目录，并用 `![说明](screenshots/xxx.png)` 引用。
+
 ---
 
 ## 安装
 
 ### 方法一：安装 Release 中的 `.xpi`（推荐）
 
-1. 到本仓库 [Releases](../../releases) 页面下载最新版 `zotero-annotation-filter-0.1.xpi`；
+1. 到本仓库 [Releases](../../releases) 页面下载最新版 `zotero-annotation-filter-0.2.xpi`；
 2. 打开 Zotero → 菜单「工具」→「插件」；
 3. 点击右上角齿轮 →「Install Plugin From File…（从文件安装附加组件）」；
 4. 选择下载的 `.xpi` 文件，确认安装；
@@ -119,6 +121,8 @@ zotero-annotation-filter/
 ├── manifest.json       # 插件清单（Zotero 7 WebExtension 风格）
 ├── bootstrap.js        # 插件主逻辑（注入工具栏 + 筛选）
 ├── update.json         # Zotero 自动更新清单
+├── icons/
+│   └── icon.svg        # 插件图标（蓝色系 + 筛选漏斗）
 ├── README.md           # 本说明文档
 ├── LICENSE             # AGPL-3.0 许可证
 ├── CHANGELOG.md        # 更新日志
@@ -138,7 +142,7 @@ git clone https://github.com/zhongrubo/zotero-annotation-filter.git
 cd zotero-annotation-filter
 
 # 2. 打包为 .xpi（仅需这两个文件，且位于压缩包根目录）
-zip -X -r zotero-annotation-filter-0.1.xpi manifest.json bootstrap.js
+zip -X -r zotero-annotation-filter-0.2.xpi manifest.json bootstrap.js icons/
 ```
 
 然后按 [安装](#安装) 的步骤安装生成的 `.xpi` 即可。
@@ -147,6 +151,38 @@ zip -X -r zotero-annotation-filter-0.1.xpi manifest.json bootstrap.js
 
 ---
 
+## 发布新版本
+
+1. 按需修改 `manifest.json` 的 `version` 与 `bootstrap.js`；
+2. 打包新的 `.xpi`：
+
+   ```bash
+   zip -X -r zotero-annotation-filter-<version>.xpi manifest.json bootstrap.js icons/
+   ```
+
+3. 在 GitHub 创建 Release（tag 用 `v<version>`），并把 `.xpi` 作为附件上传；
+4. 在 `update.json` 的 `updates` 数组中新增一条，填写 `version` 与对应的 Release 下载地址 `update_link`。
+
+`update.json` 示例：
+
+```json
+{
+  "addons": {
+    "annotation-filter@zhongrubo.github.io": {
+      "updates": [
+        {
+          "version": "0.2",
+          "update_link": "https://github.com/zhongrubo/zotero-annotation-filter/releases/download/v0.2/zotero-annotation-filter-0.2.xpi"
+        }
+      ]
+    }
+  }
+}
+```
+
+> 注意：`update.json` 中的插件 ID 必须与 `manifest.json` 的 `applications.zotero.id` 完全一致。
+
+---
 
 ## 收录到 Zotero 插件市场
 
