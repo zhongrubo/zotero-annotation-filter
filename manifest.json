@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "批注筛选 Annotation Filter",
-  "version": "0.2",
+  "version": "0.3",
   "description": "在 Zotero 阅读器左侧侧栏的“注释”列表底部添加工具栏，按批注类型（高亮/下划线/笔记/文本/选区/手写）筛选批注。Filter reader annotations by type.",
   "author": "zhongrubo",
   "icons": {
@@ -13,7 +13,7 @@
       "id": "annotation-filter@zhongrubo.github.io",
       "update_url": "https://raw.githubusercontent.com/zhongrubo/zotero-annotation-filter/main/update.json",
       "strict_min_version": "7.0",
-      "strict_max_version": "10.9.9"
+      "strict_max_version": "11.*"
     }
   }
 }

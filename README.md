@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Zotero-7.0%2B-blue" alt="Zotero version">
-  <img src="https://img.shields.io/badge/version-0.2-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.3-blue" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="platform">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-orange" alt="license">
 </p>
@@ -79,7 +79,7 @@ A Zotero plugin that adds a filter toolbar at the bottom of the reader's annotat
 
 ### 方法一：安装 Release 中的 `.xpi`（推荐）
 
-1. 到本仓库 [Releases](../../releases) 页面下载最新版 `zotero-annotation-filter-0.2.xpi`；
+1. 到本仓库 [Releases](../../releases) 页面下载最新版 `zotero-annotation-filter-0.3.xpi`；
 2. 打开 Zotero → 菜单「工具」→「插件」；
 3. 点击右上角齿轮 →「Install Plugin From File…（从文件安装附加组件）」；
 4. 选择下载的 `.xpi` 文件，确认安装；
@@ -106,7 +106,7 @@ A Zotero plugin that adds a filter toolbar at the bottom of the reader's annotat
 
 | 项目 | 说明 |
 | --- | --- |
-| Zotero 版本 | **7.0 及以上**（`strict_min_version: 7.0`，`strict_max_version: 10.9.9`），已在 **Zotero 9.0.x** 实测通过 |
+| Zotero 版本 | **7.0 及以上**（`strict_min_version: 7.0`，`strict_max_version: 11.*`），已在 **Zotero 11.0** 实测通过（此前的 0.2 已在 Zotero 9.0.x 实测通过） |
 | 操作系统 | Windows / macOS / Linux |
 | 文档类型 | PDF、EPUB、Snapshot（快照）等 Zotero 阅读器支持的所有附件 |
 
@@ -142,7 +142,7 @@ git clone https://github.com/zhongrubo/zotero-annotation-filter.git
 cd zotero-annotation-filter
 
 # 2. 打包为 .xpi（仅需这两个文件，且位于压缩包根目录）
-zip -X -r zotero-annotation-filter-0.2.xpi manifest.json bootstrap.js icons/
+zip -X -r zotero-annotation-filter-0.3.xpi manifest.json bootstrap.js icons/
 ```
 
 然后按 [安装](#安装) 的步骤安装生成的 `.xpi` 即可。
@@ -171,8 +171,8 @@ zip -X -r zotero-annotation-filter-0.2.xpi manifest.json bootstrap.js icons/
     "annotation-filter@zhongrubo.github.io": {
       "updates": [
         {
-          "version": "0.2",
-          "update_link": "https://github.com/zhongrubo/zotero-annotation-filter/releases/download/v0.2/zotero-annotation-filter-0.2.xpi"
+          "version": "0.3",
+          "update_link": "https://github.com/zhongrubo/zotero-annotation-filter/releases/download/v0.3/zotero-annotation-filter-0.3.xpi"
         }
       ]
     }
@@ -216,6 +216,7 @@ zip -X -r zotero-annotation-filter-0.2.xpi manifest.json bootstrap.js icons/
 - **兜底刷新**：低频轮询（700ms）处理插件启用前已打开的阅读器与侧栏重挂载等情况，这是最可靠的注入手段；
 - **筛选映射**：从 `reader._item.getAnnotations()` 读取每个批注的 `annotationType`，与侧栏 DOM 中的 `data-sidebar-annotation-id`（即批注 item key）一一对应，据此显示 / 隐藏 `.annotation` 元素；
 - **样式**：复用 Zotero 阅读器侧栏的 CSS 变量（`--material-sidepane`、`--material-panedivider`、`--fill-secondary`、`--color-border` 等），自动适配主题。
+- **Zotero 11 多窗口 / 多标签页**：Zotero 11 的阅读器运行在主窗口的标签页中，且支持多窗口与标签页移动。插件通过全局 `Zotero.Reader._readers` 遍历所有阅读器，并以 `reader._iframeWindow` 取得各自文档，不依赖 `ZoteroPane` 或单一窗口，因此每个阅读器都会独立注入并维护自己的筛选状态。
 
 ---
 

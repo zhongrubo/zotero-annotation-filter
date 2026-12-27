@@ -2,6 +2,18 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 规范，并使用 [语义化版本](https://semver.org/lang/zh-CN/) 进行版本号管理。
 
+## [0.3] - 支持 Zotero 11
+
+### 兼容性 Compatibility
+
+- 将 `strict_max_version` 从 `10.9.9` 更新为 `11.*`，支持 Zotero 11.0。
+- 已在 Zotero 11.0（macOS，Firefox 153 内核）实测：六种批注类型的单选 / 多选筛选、重置、筛选状态下新增批注、侧栏关闭后重新打开均正常。
+- 继续兼容 Zotero 7.0 及以上；无功能变更，仅版本兼容性更新。
+
+### 变更 Changed
+
+- `manifest.json` 的版本号更新为 `0.3`；`update.json` 新增 `0.3` 更新条目并指向 `v0.3` 的 Release 附件。
+
 ## [0.2] - 类型按钮改用图标显示
 
 ### 变更 Changed
@@ -32,5 +44,6 @@
 - Zotero 7.0 及以上（`strict_min_version: 7.0`，`strict_max_version: 10.9.9`），已在 Zotero 9.0.x 实测通过。
 - 支持 Windows / macOS / Linux。
 
+[0.3]: https://github.com/zhongrubo/zotero-annotation-filter/releases/tag/v0.3
 [0.2]: https://github.com/zhongrubo/zotero-annotation-filter/releases/tag/v0.2
 [0.1]: https://github.com/zhongrubo/zotero-annotation-filter/releases/tag/v0.1

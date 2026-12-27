@@ -3,6 +3,17 @@
     "annotation-filter@zhongrubo.github.io": {
       "updates": [
         {
+          "version": "0.3",
+          "update_link": "https://github.com/zhongrubo/zotero-annotation-filter/releases/download/v0.3/zotero-annotation-filter-0.3.xpi",
+          "update_hash": "sha512:847ae133424f53ab7e34aaa6d013e6899405ede3d93bf437c8682ba7657640d930336fff0049f2cc399bebd98f54391dcbc43f038b347666107a030b44cbdd4d",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0",
+              "strict_max_version": "11.*"
+            }
+          }
+        },
+        {
           "version": "0.2",
           "update_link": "https://github.com/zhongrubo/zotero-annotation-filter/releases/download/v0.2/zotero-annotation-filter-0.2.xpi",
           "update_hash": "sha512:20d9a23a8bad9589cb603e6faaf10904c130977f3c2fc2817260bce4937acfba243c6d92de891ddefc22b3ad0e754c7dba43e58da8b1705946862fda54995860",
